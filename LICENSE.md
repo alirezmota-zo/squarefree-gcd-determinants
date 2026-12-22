@@ -1,0 +1,3 @@
+# Proposed Creative Commons Attribution 4.0 International licence
+
+On authorized publication the original manuscript, TeX, Lean proofs, verification scripts and other original accompanying material are proposed for release under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), subject to the [legal code](https://creativecommons.org/licenses/by/4.0/legalcode). Credit Ali Reza Motavalli, *Binary order minimizes squarefree GCD determinants*, v1.0.0 (2026), preserve contribution disclosure and indicate changes. Third-party material, libraries and dependencies retain their own rights and licences. No rights the author does not hold are granted. Author acceptance of these terms is required before publication.

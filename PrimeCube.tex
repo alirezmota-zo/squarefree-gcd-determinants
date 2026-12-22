@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={Binary order minimizes squarefree GCD determinants},
+ pdfauthor={Ali Reza Motavalli},
+ pdfkeywords={GCD matrices, principal minors, hypercube, Riemann zeta function, tensors}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Binary order minimizes squarefree GCD determinants}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which $n$ distinct squarefree integers make the normalized greatest common divisor matrix have the smallest determinant? Write the numbers from $0$ through $n-1$ in binary. Replace the positions of the ones by the corresponding primes, starting with $2$ at the least significant bit, and take their product. This choice works simultaneously for all positive powers of the kernel. Every minimizing family arises by toggling a common finite set of primes. The minimum is a product of Euler factors, with each exponent given by the sum of one column of the binary table. After normalization by the Riemann zeta function the exponents become distances from $n$ to dyadic lattices.
+
+We prove a more general result for arbitrary principal minors of a tensor product of two by two correlation matrices. A Schur complement detects nesting of the two layers at each coordinate. A weighted binary inequality detects balance. We also count the minimizing families, give a quantitative bound for imbalance, identify a limit transition and realize the arithmetic matrices by shared diagonal tensors.
+\end{abstract}
+
+\noindent\textbf{Keywords.} GCD matrix, principal minor, binary digit sum, Euler product, tensor product.\\
+\textbf{2020 Mathematics Subject Classification.} 11C20, 15A15, 05D05, 11M06.
+
+\section{A minimum over squarefree integers}
+Let $p_0=2,p_1=3,p_2=5,\ldots$ be the primes in order. Let $\varepsilon_j(m)$ be bit $j$ of the nonnegative integer $m$, with bit zero the units bit. Define
+\[
+ b(m)=\prod_{\varepsilon_j(m)=1}p_j,\qquad
+ E_j(n)=\sum_{0\le m<n}\varepsilon_j(m),\qquad
+ B_n=\{b(m):0\le m<n\}.
+\]
+Thus $b(0)=1$ and the sequence starts with $1,2,3,6,5,10,15,30,7$.
+For a finite set $S$ of positive integers and $\alpha>0$ put
+\[
+ G_\alpha(S)=\left[\left(\frac{\gcd(a,b)^2}{ab}\right)^\alpha\right]_{a,b\in S}.
+\]
+For the tensor identity we also write $G_0(S)$ for the all-ones matrix. The empty determinant is $1$. Write $\supp(a)$ for the prime divisors of $a$. A toggle by $M$ replaces each support $X$ by $X\mathbin\triangle M$, where $\triangle$ denotes symmetric difference. The same finite set of primes $M$ is used throughout.
+
+\begin{theorem}\label{t:main}
+For every integer $n\ge0$ and every $\alpha>0$,
+\begin{equation}\label{eq:min}
+ D_\alpha(n):=\min_{\substack{|S|=n\\ S\ {\rm squarefree}}}\det G_\alpha(S)
+ =\det G_\alpha(B_n)
+ =\prod_{j\ge0}(1-p_j^{-2\alpha})^{E_j(n)} .
+\end{equation}
+The minimum runs over sets of squarefree positive integers. The product has finite support. Equality holds precisely for the toggles of $B_n$.
+\end{theorem}
+
+For example, $B_5=\{1,2,3,6,5\}$ gives $D_1(5)=(3/4)^2(8/9)^2(24/25)=32/75$. Replacing the prime list by any finite increasing list gives the same rule for sets whose prime factors are drawn from that list, as long as there are enough distinct subsets. For $1\le n\le 2^d$ there are exactly $2^{d-\nu_2(n)}$ minimizing families with prime factors drawn from $d$ specified primes. Here $\nu_2(n)$ is the exponent of $2$ in $n$. There is one empty family.
+
+There is a second form of the answer. Write
+$\delta_j(n)=\dist(n,2^{j+1}\Z)$ for the distance to the nearest multiple of $2^{j+1}$. For $\alpha>1/2$,
+\begin{equation}\label{eq:zeta}
+ \boxed{\displaystyle
+ \zeta(2\alpha)^n D_\alpha(n)^2
+ =\prod_{j\ge0}(1-p_j^{-2\alpha})^{-\delta_j(n)} .}
+\end{equation}
+Section~\ref{sec:zeta} gives the proof and treats the limiting minimum for all positive exponents. The finite minimization in \eqref{eq:min} is the main issue. The passage to \eqref{eq:zeta} uses elementary digit counting and the classical Euler product.
+
+\subsection{What previous results give}
+A divisor-closed family contains every divisor of each of its members. On such a family $S$, Smith's determinant formula \cite{smith,hws} immediately gives
+\begin{equation}\label{eq:smith}
+ \det G_\alpha(S)=\prod_{a\in S}\prod_{p\mid a}(1-p^{-2\alpha}).
+\end{equation}
+Indeed $x^{2\alpha}=\sum_{d\mid x}J_{2\alpha}(d)$ with
+$J_{2\alpha}(d)=d^{2\alpha}\prod_{p\mid d}(1-p^{-2\alpha})$.
+The divisibility matrix on $S$ is unit triangular in increasing order. Multiplication by the diagonal matrix of the $J_{2\alpha}(d)$ between this matrix and its transpose gives the unnormalized GCD matrix. Row and column scaling yields \eqref{eq:smith}. The family $B_n$ is divisor-closed because deleting ones decreases a binary integer. Thus evaluation at the proposed optimizer is classical.
+
+For general $S$, retaining just the columns indexed by $S$ in the Cauchy--Binet expansion over all divisors gives the right side of \eqref{eq:smith} as a lower bound. For $2\alpha=1$ this is Li's totient bound \cite[Theorems 2--3]{li}, after normalization. A common new prime multiplier decreases this bound while preserving the matrix.
+
+Hong \cite[Theorem 1, (3.1)]{hong} gives a stronger comparison. With $s=2\alpha$ let $T_x$ consist of the divisors of $x$ dividing no smaller member of $S$. His bound specializes to
+\[
+ \det G_\alpha(S)\ge\prod_{x\in S}\left(x^{-s}\sum_{d\in T_x}J_s(d)\right).
+\]
+Equality holds exactly on GCD-closed sets since $J_s(d)>0$. Yet for $S=\{6,10,15\}$ the fresh divisors are all divisors of $6$, then $\{5,10\}$, then $\{15\}$. Writing $q(p)=1-p^{-s}$ gives $q(5)^2q(3)$. At $s=1/4$, $5<(3/2)^4$ and $2>(9/8)^4$ give $q(5)^2<1/9<q(2)$. Thus this lower bound can fall strictly below the minimum $q(2)q(3)$ at size three.
+
+For GCD-closed sets and semilattices see \cite{beslin,hws,ast}. Hilberdink \cite[Theorem 3.2]{hilb} factors multiplicative Toeplitz truncations. For $d$ primes the finite torus bound of Guo, Li and Zhou \cite[Theorem 1.6]{glz} applied to the product of the Poisson symbols $(1-r_j^2)/|1-r_je^{it_j}|^2$ gives $\prod_{j<d}(1-r_j^2)^n$. Each log denominator has zero circle average. The sharp binary exponents are $E_j(n)$ instead. Bondarenko and Seip \cite{bs} study extremal sums of the squarefree kernel.
+
+On a divisor-closed squarefree family the multiplicities in \eqref{eq:smith} count internal edges in each prime direction. Harper, Lindsey, Bernstein and Hart solved the unweighted cube problem. See \cite[Section 1]{ekl} for extremizers and \cite{graham,hart,mc} for binary sums. Two opposite corners have no internal edge but determinant $1-r_0^2r_1^2<1$. Arbitrary samples require a determinant comparison.
+
+The same kernel occurs in Varchenko matrix theory. See \cite[Corollary 2.11]{hkk} for complexes of oriented matroids and \cite{hky} for partial cubes. Turturean \cite[Lemmas 3.5--3.6]{tur} treats arbitrary principal samples after rescaling and a change of variables. His polynomial divisibility and lowest-monomial bounds concern a different question. Here we order the numerical determinants at every size and characterize equality for strictly ordered correlations.
+
+\section{Principal minors on a binary cube}\label{sec:cube}
+Index coordinates by $0,\ldots,d-1$. For a family $\F$ of subsets of these coordinates define
+\[
+ K_r(\F)_{XY}=\prod_{j\in X\triangle Y}r_j,\qquad 1>r_0>r_1>\cdots>r_{d-1}>0 .
+\]
+This is a principal submatrix of
+$\bigotimes_{j<d}\left(\begin{smallmatrix}1&r_j\\ r_j&1\end{smallmatrix}\right)$.
+Let $\I_n$ be the family of bit supports of $0,\ldots,n-1$. We use
+$M\triangle\F=\{M\triangle X:X\in\F\}$. Set
+$q_j=1-r_j^2$ and $w_j=-\log q_j$.
+The $w_j$ are positive and strictly decreasing.
+
+\begin{theorem}\label{t:cube}
+If $|\F|=n\le2^d$, then
+\begin{equation}\label{eq:cube}
+ \det K_r(\F)\ \ge\ \prod_{j<d}q_j^{E_j(n)} .
+\end{equation}
+Equality holds exactly for $M\triangle\I_n$. When $d\ge1$, let $a,b$ count the members omitting and containing coordinate zero. With $w_1=0$ if $d=1$, the logarithm of the ratio of the left side to the right side in \eqref{eq:cube} is at least
+\[
+ (w_0-w_1)\left(\left\lfloor n/2\right\rfloor-\min(a,b)\right).
+\]
+\end{theorem}
+
+\subsection{A two-layer determinant inequality}
+Let $H$ be a positive definite real symmetric matrix on a finite index set. Write $H_A,H_B$ for principal blocks and $H_{AB}$ for the rectangular block. The sets $A$ and $B$ can overlap. Their copies in a block matrix have separate indices.
+
+\begin{lemma}\label{l:block}
+For $0<r<1$ and $a=|A|$, $b=|B|$, the following matrix is positive definite and satisfies
+\[
+ \det\begin{pmatrix}H_A&rH_{AB}\\ rH_{BA}&H_B\end{pmatrix}
+ \ \ge\ (1-r^2)^{\min(a,b)}\det H_A\det H_B .
+\]
+Equality holds if and only if $A\subseteq B$ or $B\subseteq A$.
+\end{lemma}
+\begin{proof}
+By switching layers assume $a\ge b$. Empty layers give equality. For nonempty layers take independent Gram vectors indexed by $A\cup B$. After orthogonal projection off the span of those in $A$, the residual Gram matrix of the vectors in $B$ is
+\[
+ R=H_B-H_{BA}H_A^{-1}H_{AB}\succeq0 .
+\]
+It vanishes exactly when $B\subseteq A$, by linear independence. The Schur complement is
+$(1-r^2)H_B+r^2R$, which is positive definite. If $U$ is positive definite and $V\succeq0$, then
+$\det(U+V)/\det U$ is the product of $1+\lambda$ over the eigenvalues of $U^{-1/2}VU^{-1/2}$. This ratio is at least one, with equality precisely when $V=0$. Apply this with $U=(1-r^2)H_B$ and $V=r^2R$, then multiply by $\det H_A$.
+\end{proof}
+
+Write $A$ for the zero layer of $\F$ and $B$ for the one layer with the first coordinate removed. Both are families on the remaining coordinates. With $L(\F)=-\log\det K_r(\F)$, Lemma~\ref{l:block} gives
+\begin{equation}\label{eq:rec}
+ L(\F)\le w_0\min(a,b)+L(A)+L(B).
+\end{equation}
+Both losses on the right use the tail of the list. Equality is precisely nesting of the layers. Positive definiteness also follows inductively from the lemma, starting with the empty matrix or the one by one identity.
+
+\subsection{The weighted binary inequality}
+For a finite list $W$ write $C_W(n)=\sum_{j<|W|} W_j E_j(n)$, including $C_{\varnothing}(n)=0$. If $W=(w,V)$ has first term $w$ and remaining list $V$, put $m_-=\lfloor m/2\rfloor$, $m_+=\lceil m/2\rceil$. Splitting the integers below $n$ into even and odd gives
+\begin{equation}\label{eq:half}
+ C_{(w,V)}(n)=w n_-+C_V(n_+)+C_V(n_-).
+\end{equation}
+This formula makes sense even when $n>2^{|W|}$.
+
+\begin{lemma}\label{l:balance}
+Let $W=(w,V)$ be strictly decreasing and positive. Put $v=V_0$ if the tail is nonempty and $v=0$ otherwise. For $a,b\ge0$ integral and $n=a+b$,
+\begin{align*}
+ C_W(n)-w\min(a,b)-C_V(a)-C_V(b)
+ &\ge (w-v)\bigl(n_--\min(a,b)\bigr).
+\end{align*}
+The left side is zero exactly when $|a-b|\le1$.
+\end{lemma}
+\begin{proof}
+For empty $V$ the inequality is an identity. Otherwise write $V=(v,U)$ and assume the lemma for $V$. Partition $a,b$ into halves and pair them crosswise. The two sums $a_-+b_+$ and $a_++b_-$ are $n_-,n_+$ in some order. Apply the induction inequality, dropping its nonnegative right side, to the two pairs. We get
+\[
+ C_V(n_-)+C_V(n_+)\ge v\bigl(\min(a_-,b_+)+\min(a_+,b_-)\bigr)
+ +\sum_{t\in\{-,+\}}\bigl(C_U(a_t)+C_U(b_t)\bigr).
+\]
+The elementary estimate needed here is
+\[
+ \min(a,b)+a_-+b_- \le n_-+\min(a_-,b_+)+\min(a_+,b_-).
+\]
+Indeed, for $a<b$ the minima sum to $a$ and $a_-+b_-\le n_-$. The case $b<a$ is symmetric. For $a=b$ the two sides agree, even when both are odd. Substitute this estimate, then use \eqref{eq:half} for $a,b$ with list $V$ and for $n$ with list $W$. This proves the asserted bound. Strict decrease makes the right side positive unless the split is balanced. For a balanced split \eqref{eq:half} gives zero on the left.
+\end{proof}
+
+Call a family \emph{tight} if its two layers are nested, their sizes differ by at most one, and each layer is tight on the remaining coordinates. At depth zero both possibilities are tight. Induction using \eqref{eq:rec} and Lemma~\ref{l:balance} gives
+\[
+ L(\F)\le w_0\min(a,b)+C_V(a)+C_V(b)\le C_W(n)
+\]
+and the quantitative assertion of Theorem~\ref{t:cube}. Equality throughout is exactly tightness, since all differences in the two inequalities and in the child estimates are nonnegative. The initial family is tight. Its layers are $\I_{n_+}$ and $\I_{n_-}$ on the remaining coordinates.
+
+\subsection{Why one common toggle suffices}
+Nested tight layers might at first appear to need different toggles. The following simultaneous assertion rules this out.
+\begin{lemma}\label{l:pair}
+If $\mathcal U\supseteq\mathcal V$ are tight and their sizes $u,v$ differ by at most one, the same mask sends them to $\I_u,\I_v$.
+\end{lemma}
+\begin{proof}
+Induct on dimension. The assertion in dimension zero follows by inspection. If $u=v$ the families are equal. Order the two layers of this common family by inclusion, toggling the first coordinate if needed. Their sizes are $u_+,u_-$. The induction hypothesis in the remaining coordinates sends both layers to the required initial families.
+
+Suppose $u=v+1$. If $u=2h$, the two layers of the larger family coincide because they are nested and have equal size $h$. The smaller family has sizes $h,h-1$ and its layer of size $h$ must coincide with that same layer. Put the larger layer of the smaller family first. Apply induction to the two distinct layers. If $u=2h+1$, the smaller family has identical layers of size $h$ and the larger has sizes $h+1,h$. Its layer of size $h$ equals the common layer of the smaller family. Put the layer of size $h+1$ first and apply induction to the distinct layers. In either case the indicated first-coordinate toggle followed by the common toggle from induction works for both families.
+\end{proof}
+
+Apply Lemma~\ref{l:pair} to a tight family paired with itself. Conversely a common toggle preserves every symmetric difference, so every translate of $\I_n$ has the same determinant. This completes the proof of Theorem~\ref{t:cube}.
+
+\begin{corollary}\label{c:count}
+For $1\le n\le2^d$ the masks fixing $\I_n$ are exactly the subsets of its first $\nu_2(n)$ coordinates. The number of minimizing families is $2^{d-\nu_2(n)}$.
+\end{corollary}
+\begin{proof}
+A nonempty mask acts in pairs without fixed points, so an odd family has trivial stabilizer. For even positive $n$ the two layers of $\I_n$ coincide with $\I_{n/2}$. The first bit of a stabilizing mask is therefore free, and the rest must stabilize $\I_{n/2}$. Iterate. Two masks give the same family exactly when their symmetric difference stabilizes it. There are $2^d$ masks and every fiber has size $2^{\nu_2(n)}$.
+\end{proof}
+
+\lead{An alternative argument for the extremum}
+A separate technical review suggested splitting instead on the weakest coordinate $m=d-1$. For layer sizes $a\ge b$ put $\Delta_j=E_j(a+b)-E_j(a)-E_j(b)$. Graham's digit inequality \cite[Lemma 1]{graham} gives $\sum_{j\le m}\Delta_j\ge b$, since higher columns vanish. See also Jones and Torrence \cite{jt} for a completion of the original proof and \cite[Theorem 3.1]{as} for a modern treatment. Each $\Delta_j\ge0$, since among intervals of $b$ consecutive integers the initial one has the fewest ones in column $j$. Remove full periods and observe that at most $2^j$ of the remaining positions can be zero. After applying Lemma~\ref{l:block} and induction, the difference between the target cost and the two child costs plus $w_m b$ is
+\[
+ w_m\Big(\sum_{j\le m}\Delta_j-b\Big)
+ +\sum_{j<m}(w_j-w_m)\Delta_j\ge0 .
+\]
+Equality requires $\Delta_j=0$ for $j<m$ and $b=\Delta_m=E_m(n)=\max(0,n-2^m)$. Hence the smaller layer is empty or the larger layer is full. A toggle for the only possibly nontrivial layer preserves the other one, and the last bit places the larger layer first. Conversely the initial segment attains the bound by the same nested split and periodicity of its lower columns. The proof above using coordinate zero also bounds the imbalance in that coordinate. An estimate of distance to the full minimizing orbit would require further work.
+
+\section{Arithmetic and shared labels}
+For squarefree $a,b$, factoring their prime supports gives the entrywise identity
+\begin{equation}\label{eq:bridge}
+ \left(\frac{\gcd(a,b)^2}{ab}\right)^\alpha
+ =\prod_{p\in\supp(a)\triangle\supp(b)}p^{-\alpha}.
+\end{equation}
+On a finite increasing list of primes, taking supports is a bijection from squarefree integers supported there to subsets of the list. Its inverse multiplies the selected primes. Taking $r_j=p_j^{-\alpha}$ gives precisely the strict inequalities of Theorem~\ref{t:cube}. This proves the fixed-list statement and transfers the count.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix $k$ with $n\le2^k$. Adjoin to the first $k$ primes all other primes in the candidate set $S$ and sort the resulting list in increasing order. No member of $\I_n$ uses the appended coordinates. Hence the minimum on this larger list is the same number for every $S$, and $B_n$ attains it. Theorem~\ref{t:cube} gives the necessary form of every equality case. Conversely any fixed finite toggle can be accommodated by enlarging the list, and preserves \eqref{eq:bridge}. The empty set, whose determinant is one, is included.
+\end{proof}
+
+\lead{Scope of the hypotheses}
+For $\alpha=0$ the matrix is all ones, of determinant zero for $n\ge2$. At negative exponents the two-point determinant $1-p^{-2\alpha}$ for $\{1,p\}$ tends to $-\infty$. Repetitions give repeated rows. For $n=3$ without the squarefree condition, the geometric progression $\{1,2,4\}$ gives $(1-2^{-2\alpha})^2$, strictly below $(1-2^{-2\alpha})(1-3^{-2\alpha})$. For equal correlations in two coordinates either coordinate edge minimizes the two-point determinant, so the fixed-order toggle classification can fail. A zero correlation removes the strict nesting test in Lemma~\ref{l:block}. A unit correlation permits singular blocks.
+
+\subsection{A tensor realization}
+The correlation argument for shared labels in OpenAI's \emph{Arithmetic tensor geometry} \cite{atg} compares a normalized diagonal tensor with a truncation. Its sharpness example keeps $r$ of $q$ labels and gives squared cosine $r/q$. The prime-by-prime viewpoint in \cite{adelic} suggests using a separate factor for each prime. Here the question is which collection of tensors has the smallest Gram determinant. Only the elementary diagonal construction enters the proof.
+
+\begin{proposition}\label{p:wire}
+Fix a finite set $P$ of primes and a nonnegative integer $k$. For $X\subseteq P$ put
+\[
+ T_X=\bigotimes_{p\in P}T_{p,X},\qquad
+ T_{p,X}=
+ \begin{cases}
+ I_{p^k}/\sqrt{p^k}, & p\in X,\\
+ e_0 e_0^{\mathsf T}, & p\notin X,
+ \end{cases}
+\]
+where $e_0$ is the first coordinate vector in $\R^{p^k}$.
+The $T_X$ are unit vectors in the Frobenius inner product. For any set $S$ of squarefree integers supported on $P$, the Gram matrix of $T_{\supp(a)}$ for $a\in S$ is $G_{k/2}(S)$. For $k\ge1$ its minimum determinant and all equality cases are given by the fixed-list version of Theorem~\ref{t:main}.
+\end{proposition}
+\begin{proof}
+Index a row or column by a tuple with one label from $\{0,\ldots,p^k-1\}$ for each $p$. Each tensor entry is the product of its corresponding local entries. Summing the product of two such entries over both tuples factors the Frobenius inner product. Each local factor is $1$ for equal choices and $p^{-k/2}$ otherwise. Apply \eqref{eq:bridge}. At $k=0$ all factors coincide.
+\end{proof}
+
+\section{Dyadic distances and the zeta function}\label{sec:zeta}
+Write $q_j=1-p_j^{-2\alpha}$ again. Adding the last binary word gives
+\begin{equation}\label{eq:step}
+ D_\alpha(n+1)=D_\alpha(n)\prod_{\varepsilon_j(n)=1}q_j .
+\end{equation}
+For example, at $n=2^d$ the multiplier is just $q_d$, while at $n=2^d-1$ it is the product of the first $d$ factors. A single new row and column in the optimal chain can therefore record one prime or an entire initial Euler product.
+
+\begin{theorem}\label{t:limit}
+The identity \eqref{eq:zeta} holds for each $n\ge0$ and $\alpha>1/2$, with an absolutely convergent product. For every $\alpha>0$ one has
+\begin{equation}\label{eq:phase}
+ \lim_{n\to\infty}D_\alpha(n)^{2/n}=
+ \begin{cases}
+ 0,&0<\alpha\le1/2,\\[2pt]
+ 1/\zeta(2\alpha),&\alpha>1/2 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+In the $j$th column of the binary table, blocks of $2^j$ zeros alternate with blocks of $2^j$ ones. The excess of zeros over ones in its first $n$ places rises from $0$ to $2^j$ and falls back to $0$ in each period. Thus
+\[
+ n-2E_j(n)=\min(t,2^{j+1}-t)=\delta_j(n),
+ \qquad t=n\bmod 2^{j+1}.
+\]
+For $n\le2^d$ this gives the exact finite identity
+\[
+ \frac{D_\alpha(n)^2}{(q_0q_1\cdots q_{d-1})^n}
+       =\prod_{j<d} q_j^{-\delta_j(n)} .
+\]
+If $2\alpha>1$, then $\sum_j-\log q_j<\infty$ by comparison with $\sum_{m\ge2}m^{-2\alpha}$. Since $0\le\delta_j(n)\le n$, the logarithms on the right are absolutely summable for fixed $n$. Letting $d$ tend to infinity proves \eqref{eq:zeta} by Euler's product.
+
+For the limit, write $Q=\lim_{d\to\infty}\prod_{j<d}q_j$, allowing zero. For $n\ge1$ we have $0\le2E_j(n)/n\le1$, and for every fixed $j$ this ratio tends to one. For any fixed $m$,
+\[
+ Q\le D_\alpha(n)^{2/n}\le\prod_{j<m} q_j^{2E_j(n)/n}.
+\]
+Take upper limits in $n$ and then send $m$ to infinity. This gives $Q$ without interchanging two infinite limits. Above the threshold Euler's product gives $Q=1/\zeta(2\alpha)>0$. At or below the threshold $q_j\le 1-1/p_j\le\exp(-1/p_j)$ and the sum of prime reciprocals diverges. Hence $Q=0$.
+\end{proof}
+
+\lead{Further question}
+Allowing arbitrary prime powers replaces the two-point correlation matrix at $p$ by the matrix with entries $p^{-\alpha|u-v|}$ for exponent indices $u,v$. The example in Section~3 shows why a binary rule is insufficient. Determining the least determinant for every size in this larger class remains outside the present result.
+
+\section{Verification and scope}\label{sec:verify}
+The accompanying Lean 4.34.1 sources use the namespace \texttt{PrimeCube}. The following guide names the main declarations.
+\begin{itemize}\raggedright
+\item \texttt{minimum\_identity} takes the least value over finite sets of squarefree naturals. \texttt{global\_minimum} proves the bound and its converse equality test in terms of prime supports. \texttt{stage\_bits} identifies the proposed set using binary digits. \texttt{gcdMatrix\_submatrix} identifies the entire matrix after reindexing.
+\item \texttt{split\_det}, \texttt{charge\_gap}, \texttt{cube\_minimum} and \texttt{stability} give the matrix comparison, the weighted estimate, the cube theorem and the imbalance bound. \texttt{tight\_pair\_translate} proves the simultaneous assertion. \texttt{gcdMinimizers\_card} and \texttt{mem\_gcdMinimizers\_iff} count and characterize the minimizing integer sets.
+\item \texttt{wireTensor\_inner}, \texttt{wireGram\_eq\_gcdMatrix} and \texttt{wire\_minimum} start from the actual tensor entries. \texttt{minimum\_step} proves the update on the optimal chain.
+\item \texttt{zeta\_defect\_minimum} couples the least-value predicate directly to an unordered complex product. \texttt{minimum\_phase} and \texttt{minimum\_zero\_iff} take a sequence specified only by that predicate. The positive limit is written as the real part of the reciprocal of the complex zeta value at a real argument.
+\end{itemize}
+The proof uses mathlib's Euler product in its domain of convergence and divergence of the sum of reciprocal primes. It requires no assumption about zeros or general tensor comparison. The additional file \texttt{AuditTheorems.lean} exposes four statements in \texttt{PrimeCube.Review}. Theorems \texttt{explicit\_minimum} and \texttt{mask\_primes} exhibit the literal prime factors and a mask consisting of primes. Theorems \texttt{dyadic\_lattice} and \texttt{logarithms} identify the nearest integer multiple and prove absolute logarithmic convergence. The alternative last-coordinate argument, historical comparisons and examples are given in prose.
+
+\lead{Exact tests}
+For $2\alpha=k$ a positive integer we computed $\det[\gcd(a,b)^k]$ by fraction-free elimination and divided it by $(\prod_{a\in S}a)^k$. This avoids binary indexing in the determinant evaluation and uses no floating-point comparison. Every subset, including the empty set, was tested for equality as well as the bound.
+\begin{center}
+\begin{tabular}{lcr}
+\hline
+Prime set & $k$ & Determinants checked\\ \hline
+$\{2,3,5,7\}$ & $1,2$ & $131\,072$\\
+$\{3,11,23\}$ & $1,3,4$ & $768$\\ \hline
+\end{tabular}
+\end{center}
+For example, on the four-prime cube the numbers of ties at sizes $4,5,6,7,8$ were $4,16,8,16,2$ at both exponents.
+
+\lead{Acknowledgment}
+OpenAI Codex assisted with the choice of problem, derivations, literature searches, formal proofs, computations and writing. An independent Codex review of the earlier version contributed the last-coordinate argument, the four supplementary results and prior-work comparisons. This AI-assisted technical review does not constitute human peer review.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\raggedright
+\bibitem{as} J.-P. Allouche and M. Stipulanti, \emph{Summing the sum of digits}, \arx{2311.16806}.
+\bibitem{ast} E. Altinisik, B. E. Sagan and N. Tuglu, \emph{GCD matrices, posets, and nonintersecting paths}, \arx{math/0406155}.
+\bibitem{beslin} S. Beslin and S. Ligh, \href{https://www.mathstat.dal.ca/FQ/Scanned/30-2/beslin.pdf}{\emph{GCD-closed sets and the determinants of GCD matrices}}, Fibonacci Quarterly 30 (1992).
+\bibitem{bs} A. Bondarenko and K. Seip, \emph{GCD sums and complete sets of square-free numbers}, \arx{1402.0249}.
+\bibitem{ekl} D. Ellis, N. Keller and N. Lifshitz, \emph{On the structure of subsets of the discrete cube with small edge boundary}, \arx{1612.06680}.
+\bibitem{glz} K. Guo, D. Li and Q. Zhou, \emph{The first Szeg\H{o} limit theorem on multi-dimensional torus}, \arx{2305.07860}.
+\bibitem{graham} R. L. Graham, \href{https://mathweb.ucsd.edu/~ronspubs/70_04_primitive_graphs.pdf}{\emph{On primitive graphs and optimal vertex assignments}}, Annals of the New York Academy of Sciences 175 (1970), 170--186.
+\bibitem{hart} S. Hart, \href{https://doi.org/10.1016/0012-365X(76)90058-3}{\emph{A note on the edges of the $n$-cube}}, Discrete Mathematics 14 (1976), 157--163.
+\bibitem{hws} P. Haukkanen, J. Wang and J. Sillanp\"a\"a, \href{https://doi.org/10.1016/S0024-3795(96)00192-9}{\emph{On Smith's determinant}}, Linear Algebra and its Applications 258 (1997), 251--269.
+\bibitem{hilb} T. Hilberdink, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83097}{\emph{Determinants of multiplicative Toeplitz matrices}}, Acta Arithmetica 125 (2006).
+\bibitem{hkk} W. Hochst\"attler, S. Keip and K. Knauer, \href{https://doi.org/10.1007/s00493-025-00138-2}{\emph{The signed Varchenko determinant for complexes of oriented matroids}}, Combinatorica 45 (2025), article 19.
+\bibitem{hky} W. Hochst\"attler, S. Keip and B. Yazici, \emph{Exploring the Varchenko determinant of partial cubes}, \arx{2505.14800}.
+\bibitem{hong} S. Hong, \href{https://doi.org/10.1016/S0024-3795(98)10052-6}{\emph{Bounds for determinants of matrices associated with classes of arithmetical functions}}, Linear Algebra and its Applications 281 (1998), 311--322.
+\bibitem{jt} J. C. Jones and B. F. Torrence, \emph{The case of the missing case: the completion of a proof by R. L. Graham}, Pi Mu Epsilon Journal 10 (1999), 772--778.
+\bibitem{li} Z. Li, \href{https://doi.org/10.1016/0024-3795(90)90012-2}{\emph{The determinants of GCD matrices}}, Linear Algebra and its Applications 134 (1990), 137--143.
+\bibitem{mc} M. D. McIlroy, \href{https://doi.org/10.1137/0203020}{\emph{The number of 1's in binary integers: bounds and extremal properties}}, SIAM Journal on Computing 3 (1974), 255--261.
+\bibitem{atg} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, December 2026, subsection on correlation and simultaneous tests.
+\bibitem{adelic} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, December 2026, introduction.
+\bibitem{smith} H. J. S. Smith, \href{https://doi.org/10.1112/plms/s1-7.1.208}{\emph{On the value of a certain arithmetical determinant}}, Proceedings of the London Mathematical Society 7 (1875), 208--213.
+\bibitem{tur} D. Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, preprint, \arx{2611.09773}, Sections 3.3--3.4.
+\end{thebibliography}
+\endgroup
+\end{document}
