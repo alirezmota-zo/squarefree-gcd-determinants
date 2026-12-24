@@ -6,7 +6,7 @@
 \usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
 \definecolor{linkblue}{RGB}{20,92,146}
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
- pdftitle={Binary order minimizes squarefree GCD determinants},
+ pdftitle={Extremal normalized GCD determinants: binary order and unrestricted prime asymptotics},
  pdfauthor={Ali Reza Motavalli},
  pdfkeywords={GCD matrices, principal minors, hypercube, Riemann zeta function, tensors}}
 \setlength{\emergencystretch}{1.5em}
@@ -23,15 +23,15 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\title{Binary order minimizes squarefree GCD determinants}
+\title{Extremal normalized GCD determinants: binary order and unrestricted prime asymptotics}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{23 December 2026}
+\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Which $n$ distinct squarefree integers make the normalized greatest common divisor matrix have the smallest determinant? Write the numbers from $0$ through $n-1$ in binary. Replace the positions of the ones by the corresponding primes, starting with $2$ at the least significant bit, and take their product. This choice works simultaneously for all positive powers of the kernel. Every minimizing family arises by toggling a common finite set of primes. The minimum is a product of Euler factors, with each exponent given by the sum of one column of the binary table. After normalization by the Riemann zeta function the exponents become distances from $n$ to dyadic lattices.
+For squarefree integers, binary order minimizes the normalized greatest common divisor determinant simultaneously for all positive powers, and every minimizer is a common prime toggle.
 
-We prove a more general result for arbitrary principal minors of a tensor product of two by two correlation matrices. A Schur complement detects nesting of the two layers at each coordinate. A weighted binary inequality detects balance. We also count the minimizing families, give a quantitative bound for imbalance, identify a limit transition and realize the arithmetic matrices by shared diagonal tensors.
+For arbitrary prime powers we prove a coordinate compression inequality for one-dimensional exponential correlation with an arbitrary positive definite transverse Gram matrix. It reduces unrestricted determinant minimization to weighted grid edge-isoperimetry, including an exact criterion for when a pure prime-power chain remains optimal. Integer fiber entropy gives a discrete knapsack relaxation with matching integer boxes. For $s=2\alpha$, the normalized negative logarithm of the least determinant has sharp subcritical and supercritical rates with an explicit convergent constant $C_s$. At the transition $s=1$, we give a second-order logarithmic law and the $n$th root of the minimum is asymptotic to $e^{-\gamma}/\log\log n$. Above it the limit is $1/\zeta(s)$, compared with $1/\sqrt{\zeta(s)}$ in the squarefree case. The results require no assumption about zeta zeros.
 \end{abstract}
 
 \noindent\textbf{Keywords.} GCD matrix, principal minor, binary digit sum, Euler product, tensor product.\\
@@ -93,7 +93,7 @@ For GCD-closed sets and semilattices see \cite{beslin,hws,ast}. Hilberdink \cite
 
 On a divisor-closed squarefree family the multiplicities in \eqref{eq:smith} count internal edges in each prime direction. Harper, Lindsey, Bernstein and Hart solved the unweighted cube problem. See \cite[Section 1]{ekl} for extremizers and \cite{graham,hart,mc} for binary sums. Two opposite corners have no internal edge but determinant $1-r_0^2r_1^2<1$. Arbitrary samples require a determinant comparison.
 
-The same kernel occurs in Varchenko matrix theory. See \cite[Corollary 2.11]{hkk} for complexes of oriented matroids and \cite{hky} for partial cubes. Turturean \cite[Lemmas 3.5--3.6]{tur} treats arbitrary principal samples after rescaling and a change of variables. His polynomial divisibility and lowest-monomial bounds concern a different question. Here we order the numerical determinants at every size and characterize equality for strictly ordered correlations.
+The same kernel occurs in Varchenko matrix theory. See \cite[Corollary 2.11]{hkk} for complexes of oriented matroids and \cite{hky} for partial cubes. Here we order the numerical determinants at every size and characterize equality for strictly ordered correlations.
 
 \section{Principal minors on a binary cube}\label{sec:cube}
 Index coordinates by $0,\ldots,d-1$. For a family $\F$ of subsets of these coordinates define
@@ -279,8 +279,257 @@ For the limit, write $Q=\lim_{d\to\infty}\prod_{j<d}q_j$, allowing zero. For $n\
 Take upper limits in $n$ and then send $m$ to infinity. This gives $Q$ without interchanging two infinite limits. Above the threshold Euler's product gives $Q=1/\zeta(2\alpha)>0$. At or below the threshold $q_j\le 1-1/p_j\le\exp(-1/p_j)$ and the sum of prime reciprocals diverges. Hence $Q=0$.
 \end{proof}
 
-\lead{Further question}
-Allowing arbitrary prime powers replaces the two-point correlation matrix at $p$ by the matrix with entries $p^{-\alpha|u-v|}$ for exponent indices $u,v$. The example in Section~3 shows why a binary rule is insufficient. Determining the least determinant for every size in this larger class remains outside the present result.
+\section{Removing the squarefree restriction}\label{sec:grid}
+The previous sections settle the binary problem. For arbitrary prime powers the geometry changes. We now use the parameter $s=2\alpha$, and write
+\[
+ M_s(n)=\min_{|S|=n}\det G_{s/2}(S),\qquad
+ w_j=-\log(1-p_j^{-s}).
+\]
+The minimum here ranges over all sets of distinct positive integers, without the squarefree restriction. In this section prime indices may still start at zero; in Section~\ref{sec:asymp} it is convenient to start at one. The two conventions denote the same sequence.
+
+For a finite coordinate box of nonnegative integer vectors, let
+\[
+ K(x,y)=\prod_{j<d}r_j^{|x_j-y_j|},\qquad
+ q_j=1-r_j^2,\qquad 0<r_j<1.
+\]
+Write $K(F)$ for its principal block on $F$. Let $\pi_j$ delete coordinate $j$, and let $e_j(F)$ count unordered pairs in $F$ that differ by one in coordinate $j$ and agree elsewhere. A downset contains every coordinatewise smaller nonnegative vector. The following theorem is the bridge from arbitrary samples to grid isoperimetry.
+
+\begin{theorem}\label{t:grid}
+For every finite product of integer chains and every $n$ no larger than its size, there is a minimizing downset $F$. For any downset of size $n$,
+\begin{equation}\label{eq:grid-det}
+ \det K(F)=\prod_{j<d}q_j^{n-|\pi_j F|}.
+\end{equation}
+For $w_j=-\log q_j$ the least determinant over all $n$-point subsets is therefore
+\begin{equation}\label{eq:grid-min}
+ \exp\left(-\max_{|F|=n}\sum_{j<d}w_j e_j(F)\right).
+\end{equation}
+The same statements hold on the unbounded nonnegative integer lattice with fixed $d$, and the minimum is attained in $[0,n-1]^d$ when $n\ge1$.
+\end{theorem}
+
+\subsection{Compression with an arbitrary transverse Gram matrix}
+We prove a more general assertion than required for the product kernel. Let $H$ be any real positive definite Gram matrix on a finite transverse index set $X$. On pairs $(x,t)$, where $t$ is an integer, put
+\[
+ \mathcal K((x,t),(y,u))=H_{xy}r^{|t-u|},\quad q=1-r^2,\quad 0<r<1.
+\]
+For a finite sample $S$ let $T_x=\{t:(x,t)\in S\}$ and $\ell_x=|T_x|$. Compression replaces each $T_x$ by $T'_x=\{0,\ldots,\ell_x-1\}$; empty fibers remain empty.
+
+\begin{lemma}\label{l:compression}
+The determinant of the compressed sample is at most that of the original sample. Order nonempty fibers by nonincreasing lengths. For each $x$ write the orthogonal projection of a Gram vector $h_x$ for $H$ onto earlier nonempty-fiber Gram vectors as $\sum_{y<x}\beta_{xy}h_y$. Equality holds precisely when every nonempty $T_x$ is consecutive and
+\[
+ \beta_{xy}\ne0\quad\Longrightarrow\quad T_x\subseteq T_y
+ \quad\text{for every earlier nonempty-fiber }y.
+\]
+This criterion holds for any fixed order breaking ties in the lengths.
+\end{lemma}
+\begin{proof}
+On the finite union of the original and compressed temporal indices choose independent Gram vectors $g_t$ with inner products $r^{|t-u|}$. For sorted times $t_1<\cdots<t_\ell$, the one-dimensional Gram determinant is
+\begin{equation}\label{eq:ar}
+ \prod_{k=2}^{\ell}(1-r^{2(t_k-t_{k-1})})\ge q^{\ell-1}.
+\end{equation}
+Indeed, subtracting $r^{t_k-t_{k-1}}g_{t_{k-1}}$ from $g_{t_k}$ gives a vector orthogonal to all preceding vectors by the multiplicative correlation. Its squared norm is the displayed factor. This also proves positive definiteness. Equality requires every gap to be one.
+
+Choose independent Gram vectors $h_x$ for $H$. A sample vector is $h_x\otimes g_t$. At fiber $x$, project off the earlier actual tensor vectors. Their span $V_x$ is contained in
+\[
+ W_x=\operatorname{span}\{h_y:y<x,\ \ell_y>0\}\otimes\operatorname{span}\{g_t:\text{all temporal indices}\}.
+\]
+Let $c_x$ be the squared norm of the residual of $h_x$ after projection onto the earlier transverse vectors; $c_x>0$ by independence. Projection off $W_x$ gives residual Gram $c_x K_r(T_x)$. Projection off $V_x$ gives a residual Gram $R_x$ that is larger in positive semidefinite order, since the difference is the Gram of projections onto $W_x\ominus V_x$. Block Gram elimination and determinant monotonicity give
+\[
+ \det\mathcal K(S)=\prod_x\det R_x
+ \ge\prod_x c_x^{\ell_x}\det K_r(T_x)
+ \ge\prod_x c_x^{\ell_x}q^{\ell_x-1}.
+\]
+For the compressed sample the earlier fibers contain every current temporal index. Accordingly the projection of $h_x\otimes g_t$ into $W_x$ is the tensor of the transverse projection with $g_t$, and belongs to the actual earlier span. Both inequalities become equalities.
+
+In the original sample equality in determinant monotonicity requires the residual Gram difference to vanish. This is exactly membership of every such tensor projection in the actual earlier span. Independence of all transverse vectors and all temporal vectors makes this membership equivalent to $T_x\subseteq T_y$ for every nonzero regression coefficient. The other equality condition comes from \eqref{eq:ar}. All factors are positive, so equality in the final product forces equality at every step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:grid}]
+Apply Lemma~\ref{l:compression} to each coordinate, using the remaining product as its transverse Gram. The previous Gram matrices are positive definite by tensor products of \eqref{eq:ar} and principal restriction. A compression in one coordinate preserves downward closure in any other already-compressed coordinate: lowering the latter coordinate includes the old fiber in a larger one, so its new length cannot decrease. Thus one pass gives a downset without increasing the determinant.
+
+The one-dimensional Gram factors into a lower triangular innovation matrix with diagonal $1$ at zero and $\sqrt{q_j}$ at positive indices. Tensoring gives a triangular feature expansion with indices $u\le x$. If $x$ belongs to a downset, so do all these indices. Therefore the restriction factors into triangular matrices on the downset, with squared diagonal product exactly \eqref{eq:grid-det}. In a downset each nonempty coordinate fiber is an initial interval, so $e_j(F)=n-|\pi_jF|$. Moreover ordinary weighted internal edge count cannot decrease under any coordinate compression: along that coordinate consecutive intervals maximize internal edges, and in another coordinate the edges between adjacent fibers count their intersection, which is at most the minimum length, attained after compression. Thus an edge maximum also occurs at a downset and the optimum values agree. Every $n$-point downset lies in $[0,n-1]^d$.
+\end{proof}
+
+The graph compression/edge-isoperimetric problem is classical, including equal grids \cite{blgrid} and unequal unweighted chain lengths \cite{ahbez}. The determinant comparison in Lemma~\ref{l:compression}, in particular for arbitrary transverse $H$, is the new assertion. For weights not all equal, ordinary lexicographic order need not be optimal. For example in a $3\times2$ box at size four, the lexicographic diagram with row lengths $3,1$ has loss $2w_0+w_1$, below the $2\times2$ square's loss $2w_0+2w_1$.
+
+\subsection{Arithmetic consequences}
+For arbitrary integers with prime exponents $v_p(a)$,
+\[
+ \left(\frac{\gcd(a,b)^2}{ab}\right)^{s/2}
+ =\prod_p p^{-(s/2)|v_p(a)-v_p(b)|}.
+\]
+Each finite set is a lattice sample. Compression gives a divisor-closed exponent downset with no larger determinant. For $n\ge1$, a downset of $n$ points can use at most $n-1$ active prime directions, since it contains the origin and each active unit vector. Moving these directions in order onto the first primes only increases their weights, and therefore cannot increase the determinant. Theorem~\ref{t:grid} proves existence of $M_s(n)$ and an exact finite weighted edge-isoperimetric characterization on the first $n-1$ prime directions with exponents at most $n-1$. The empty set has determinant one. This is an exact finite reduction, not an assertion of a closed formula for every $n$.
+
+With two allowed primes, or two lattice directions of respective weights $w_0,w_1$, a nonempty downset is a Ferrers diagram of width $a$ and height $b$. Its possible sizes are exactly $a+b-1\le n\le ab$: start from the two axes and add interior cells along a linear extension. If the coordinate lengths are $L_0,L_1$ (possibly unbounded) and $1\le n\le L_0L_1$, define the admissible integer extents
+\[
+ \mathcal E_n=\{(a,b):1\le a\le L_0,\ 1\le b\le L_1,\ a+b-1\le n\le ab\}.
+\]
+The exact least determinant is
+\[
+ \exp\left[-n(w_0+w_1)+\min_{(a,b)\in\mathcal E_n}(w_0 b+w_1 a)\right].
+\]
+For unbounded lengths, set $b=\lceil n/a\rceil$ and minimize over $1\le a\le n$; the lower extent condition $a+b-1\le n$ then holds. For fixed weights the continuous perimeter is $2\sqrt{w_0w_1 n}$; rounding produces a bounded additive error as $n\to\infty$. All optimal downsets are given by the perimeter criterion. An arbitrary optimal sample is characterized algorithmically by equality at each compression and an optimal final downset; Lemma~\ref{l:compression} gives the exact per-step equality conditions. This is not a simplified global geometric classification.
+
+\subsection{The exact crossover from a pure prime-power chain}
+Write $L_p=-\log(1-p^{-s})$ for prime $p$ and $s=2\alpha>0$.
+\begin{corollary}\label{c:prime-chain}
+For every $n\ge2$, the pure prime-$2$ chain $\{2^k:0\le k<n\}$ is a global determinant minimizer if and only if
+\[
+ L_2\ge\lfloor n/2\rfloor L_3.
+\]
+When this inequality is strict, the pure chain is the only minimizing exponent downset. For fixed $s$, the first size at which the pure chain fails to minimize is
+$2\bigl(\lfloor L_2/L_3\rfloor+1\bigr)$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{t:grid} it suffices to compare downsets. For an $n$-point downset $F$ put $J=|\pi_2 F|$, the number of nonempty fibers along prime $2$. Its internal edge count in this direction is $e_2(F)=n-J$. On the graph of all other coordinate edges, color a vertex by the parity of the sum of its non-$2$ exponents. Every such edge joins opposite colors. A vertex has at most one neighbor in each of the $J-1$ other projection fibers, since the prime-$2$ exponent is unchanged along such an edge. Counting on the smaller color class gives
+\[
+ \sum_{p\ge3} e_p(F)\le\lfloor n/2\rfloor(J-1).
+\]
+As $L_p\le L_3$ for $p\ge3$, the weighted loss is at most
+\[
+ L_2(n-J)+L_3\lfloor n/2\rfloor(J-1).
+\]
+If the displayed threshold holds this is at most $L_2(n-1)$, attained by the pure chain. If the threshold is strict, equality requires $J=1$ and hence a pure chain downset. Conversely, use exactly two prime-$3$ layers, with prime-$2$ initial fiber lengths $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$. This downset has $e_2=n-2$ and $e_3=\lfloor n/2\rfloor$. Its weighted loss strictly exceeds $L_2(n-1)$ whenever the threshold fails. This also gives the first losing size. At $n=4$ the alternative is the $2$ by $2$ square. The strict-case uniqueness assertion concerns downsets only, not arbitrary determinant-preserving transformations.
+\end{proof}
+The graph edge-counting argument is elementary; classical contexts are \cite{blgrid,ahbez}. Targeted searches of normalized GCD determinant comparisons and weighted grid isoperimetry did not locate this exact prime-chain criterion; this is not an assertion of historical priority.
+
+The arithmetic tensor realization also extends. For integer $k\ge1$, local exponent $u\ge0$, and prime $p$, choose the normalized diagonal tensor supported on the first $p^{ku}$ shared labels, all within a large enough common ambient diagonal. For two exponents $u,v$ the cosine is $p^{-k|u-v|/2}$. Tensoring over primes gives $G_{k/2}$ for arbitrary prime powers, as in the shared-label construction, without additional comparison assumptions.
+
+\section{Sharp unrestricted asymptotics}\label{sec:asymp}
+Throughout this section index primes by $p_1=2$ and let $w_j=-\log(1-p_j^{-s})$ for $j\ge1$. The finite weighted grid problem need not admit a simple closed optimizer. Nonetheless its leading asymptotic is explicit, including a critical Euler constant. Put
+\[
+ \Phi_s(n)=-\frac{\log M_s(n)}{n},\qquad
+ b_k=\frac{1}{k(k+1)\log(1+1/k)},\qquad
+ C_s=\sum_{k\ge1} b_k^{1/s}\log(1+1/k).
+\]
+The sum $C_s$ is finite and positive. All logarithms are natural. In particular $C_1=\sum_{k\ge1}[k(k+1)]^{-1}=1$. Also $C_s^s\to b_1=1/(2\log2)$ as $s\downarrow0$: factor out $b_1^{1/s}$ and use dominated convergence on $\sum_k\log(1+1/k)(b_k/b_1)^{1/s}$, dominated for $s\le1$ by a summable series and converging to $\log2$.
+\begin{theorem}\label{t:sharp-asymp}
+For fixed $s>0$, as $n\to\infty$,
+\begin{align*}
+ \Phi_s(n)&\sim \frac{C_s^s}{1-s}\,
+ \frac{(\log n)^{1-s}}{(\log\log n)^s}, &&0<s<1;\\
+ \Phi_1(n)&=\log\log\log n+\gamma+o(1), &&s=1;\\
+ \log\zeta(s)-\Phi_s(n)&\sim \frac{C_s^s}{s-1}\,
+ \frac{(\log n)^{1-s}}{(\log\log n)^s}, &&s>1.
+\end{align*}
+In particular
+\[
+ M_1(n)^{1/n}\sim\frac{e^{-\gamma}}{\log\log n},
+ \qquad \lim_{n\to\infty}M_s(n)^{1/n}=
+ \begin{cases}0,&0<s\le1,\\\zeta(s)^{-1},&s>1.\end{cases}
+\]
+\end{theorem}
+For comparison, the squarefree limit in Theorem~\ref{t:limit} for the $n$th root is $\zeta(s)^{-1/2}$. For the consecutive integers $1,\ldots,n$, Smith's formula gives the normalized determinant $\prod_{p\le n}(1-p^{-s})^{\lfloor n/p\rfloor}$; its negative logarithm per point tends to $\sum_p -\log(1-p^{-s})/p$, finite at every $s>0$. Thus the fixed-interval asymptotics of Hassani \cite{hassani} are a different problem.
+
+\subsection{An integer fiber entropy budget}
+The entropy and convex-envelope approach to product graphs is prior work: Diskin and Samotij \cite[Theorem 1 and Sections 2--3]{diskin} use conditional fiber entropy and convex minorants of the one-factor isoperimetric profiles. For paths long enough to contain all fibers, the profile values are $1/k$ at $\log k$; weighting each coordinate multiplies its profile by $w_j$. Their product-graph bound thus supplies the same type of relaxation. We give the short self-contained argument for our weighted internal-edge formulation, and retain the exact discrete profile rather than replace it by the smooth exponential curve.
+Let $F$ be an $n$-point downset and let $X$ be uniform on $F$. The coordinate-$j$ fiber length $L_j$ at $X$ is a positive integer. The projection ratio is $\mathbb E(1/L_j)=|\pi_jF|/n$. Since conditional distributions are uniform on the fibers, the chain rule and conditioning give
+\begin{equation}\label{eq:entropy}
+ \sum_j\mathbb E\log L_j\le\log n.
+\end{equation}
+A short combinatorial proof avoids probability terminology. For a finite relation $R\subset A\times B$ of size $m>0$ with row sizes $r_a$ and column sizes $c_b$, use $\log z\le z-1$ to obtain
+\[
+ \sum_{(a,b)\in R}\log(r_a c_b/m)
+ \le \sum_{(a,b)\in R}r_a c_b/m-m\le0.
+\]
+The last bound extends the nonnegative sum to $A\times B$ and uses $\sum r_a=\sum c_b=m$. Induct on dimension, slicing off the first coordinate. The sum of logarithms of the tail-coordinate fibers within each row is bounded by $r_a\log r_a$ by induction. The first-coordinate fibers have lengths $c_b$. The displayed inequality proves \eqref{eq:entropy} after division by $m$.
+
+Put $c_k=\log(1+1/k)$ and $d_k=1/[k(k+1)]$. Telescoping gives $\log L=\sum_{k<L}c_k$ and $1-1/L=\sum_{k<L}d_k$. By Theorem~\ref{t:grid}, the loss per point is $\sum_j w_j\mathbb E(1-1/L_j)$. Let $x_{jk}=\Pr(L_j>k)$. Then
+\[
+ \sum_{j,k} c_k x_{jk}\le B:=\log n,\qquad
+ \Phi_s(n)\le \sup\left\{\sum_{j,k}w_jd_k x_{jk}:0\le x_{jk}\le1,\ \sum c_kx_{jk}\le B\right\}.
+\]
+The supremum is a fractional knapsack with marginal ratios $w_j b_k$, $b_k=d_k/c_k$. Strict decrease of $b_k$ follows since $k(k+1)c_k=\int_0^1(k+1)k/(k+t)\,dt$ is strictly increasing. Moreover $1/(k+1)\le b_k\le1/k$. These bounds imply convergence of $C_s$.
+
+Order all ratios decreasingly, breaking ties arbitrarily. Above any positive threshold there are only finitely many items. Their total log costs over all items diverge. Take the largest prefix of whole items with total cost at most $B$, then fill the remaining budget with a fraction of the next item, of ratio $\mu$. This is optimal: subtract the selected fractional vector $x^*$ from any feasible $x$ and sum $(w_jd_k-\mu c_k)(x_{jk}-x^*_{jk})\le0$ termwise, adding the nonpositive budget difference times $\mu$. All feasible reward sums are bounded by $w_1 b_1 B$. Call the optimum $V_F$ and whole-prefix value $V_I$; then $0\le V_F-V_I\le\mu\log2$.
+
+The whole prefix is an actual integer box: its side lengths are $l_j=1+$ the number of chosen increments in direction $j$. Only finitely many exceed one, and each direction is a prefix because slopes strictly decrease. Its product $P$ obeys $n/2<P\le n$. For small $\mu$ the first side $l_1\ge c/\mu$ for some $c>0$, since all $k$ with $w_1/(k+1)>\mu$ were selected. Set $P_0=P/l_1$. Enlarge the first side to $\lfloor n/P_0\rfloor$, obtaining $n_1$ points with $n-P_0<n_1\le n$. Fill any remainder with an initial downset in the next first-coordinate layer; the result remains a downset. Enlarging the first side increases the box's per-point loss, and adding points never removes weighted edges. Therefore
+\begin{equation}\label{eq:round-gap}
+ 0\le V_F-\Phi_s(n)\le\mu\log2+V_F/l_1
+                  =O_s(\mu(1+V_F)).
+\end{equation}
+This exact completion handles every integer $n$, not just products of side lengths.
+
+\subsection{Counting the threshold}
+By the prime number theorem \cite{hadamard,poussin}, $p_j\sim j\log j$, so $w_j\sim (j\log j)^{-s}$ and there are uniform two-sided bounds by constant multiples of $(j\log(j+1))^{-s}$. Define
+\[
+ J=\#\{j:w_j\ge\mu\},\qquad N_k=\#\{j:w_j b_k\ge\mu\}.
+\]
+The threshold $\mu\to0$ as $B\to\infty$, since each positive cutoff has finite cost and the total cost diverges. Thus $J\to\infty$ and $\mu\sim(J\log J)^{-s}$, by the ratio of neighboring weights tending to one. For fixed $k$,
+\[
+ N_k/J\longrightarrow b_k^{1/s}.
+\]
+This follows by comparing $w_{\lfloor tJ\rfloor}/\mu\to t^{-s}$ for $t>0$. For domination, $w_{N_k}b_k\ge\mu>w_{J+1}$ when $N_k\ge1$, while $w_{J+1}/w_J\to1$. Thus $w_{N_k}/w_J\ge c/b_k$ for some $c>0$ and all small $\mu$; combine this with
+\[
+ w_{N_k}/w_J\le C\left(\frac{J\log(J+1)}{N_k\log(N_k+1)}\right)^s
+ \le C(J/N_k)^{2s},
+\]
+using decrease of $\log(x+1)/x$. Hence $N_k/J\le C'b_k^{1/(2s)}$, also valid when $N_k=0$. Dominated convergence yields the inclusive threshold cost $\sum_k c_k N_k\sim C_s J$. The strict threshold differs by ties: at most one $j$ for each $k$ since prime weights strictly decrease, and any tie has $k\le w_1/\mu$. All tie costs total $O(\log(1/\mu))=o(J)$. Therefore
+\begin{equation}\label{eq:threshold}
+ B=\log n\sim C_s J,\quad J\sim(\log n)/C_s,\quad
+ \mu\sim(J\log J)^{-s}.
+\end{equation}
+The inclusive reward differs from $V_F$ by at most $\mu$ times tie cost, hence $o(\mu J)$.
+
+\subsection{Subcritical and supercritical regimes}
+Write $W_N=\sum_{j\le N}w_j$ and $W_\infty=\sum_jw_j$ when finite. Integral comparison with $(x\log x)^{-s}$ gives
+\[
+ W_N\sim Nw_N/(1-s)\quad(s<1),\qquad
+ W_\infty-W_N\sim Nw_N/(s-1)\quad(s>1).
+\]
+Both respective expressions are bounded above by a constant times $Nw_{N+1}$ for all $N\ge1$. For fixed $k$, $w_{N_k}\sim\mu/b_k$. Thus $W_{N_k}/(\mu J)\to b_k^{1/s-1}/(1-s)$ below the transition, and $(W_\infty-W_{N_k})/(\mu J)\to b_k^{1/s-1}/(s-1)$ above.
+
+For rigorous domination when $N_k\ge1$, use $w_{N_k+1}<\mu/b_k$ to bound the respective partial sum or tail by $C\mu N_k/b_k$. After multiplying by $d_k/(\mu J)$ the bound is $C c_k b_k^{1/(2s)}$, summable. If $N_k=0$, the subcritical partial sum is zero; the supercritical contribution of all such $k$ is $O(\mu)$ because $w_1b_k<\mu$ implies $k+1>w_1/\mu$ and $\sum_{k\ge K}d_k=1/K$.
+
+The inclusive reward is $\sum_k d_kW_{N_k}$, with complement $\sum_k d_k(W_\infty-W_{N_k})$ in the supercritical regime. Apply dominated convergence to the terms with $N_k\ge1$ (for every fixed $k$ this eventually holds), and the preceding $O(\mu)$ bound separately to the zero-count tail above the transition. Since $d_k=b_kc_k$, the limits are respectively $C_s\mu J/(1-s)$ and $C_s\mu J/(s-1)$. The tied fractional correction is $o(\mu J)$ and \eqref{eq:round-gap} is also $o(\mu J)$: $V_F=O(\mu J)$ below the transition and bounded above by $W_\infty$ above. Euler's product gives $W_\infty=\log\zeta(s)$ for $s>1$, and \eqref{eq:threshold} gives the stated constants.
+
+\subsection{Critical regime}
+For inclusive lengths $l_j^*=1+\#\{k:w_j b_k\ge\mu\}$ no direction above $J$ is active. If $w_j\ge2\mu$, the next excluded increment and $b_{l_j^*}\ge1/(l_j^*+1)$ imply $l_j^*\ge w_j/(2\mu)$. Otherwise $w_j/l_j^*\le2\mu$ directly. Thus inclusive reward differs from $W_J$ by at most $2\mu J=O(1/\log J)\to0$. The tie and integer-completion errors also tend to zero. Mertens' product theorem \cite{mertens} gives
+\[
+ W_J=\log\log p_J+\gamma+o(1)=\log\log\log n+\gamma+o(1)
+\]
+by \eqref{eq:threshold} and the prime number theorem. This proves Theorem~\ref{t:sharp-asymp}. The leading critical law alone needs only the Chebyshev bounds $p_j\asymp j\log j$ and Mertens' theorem: the preceding comparison gives $N_k/J\le C b_k^{1/2}$ and $N_1\ge cJ$ (choose $j=\lfloor cJ\rfloor$ for a sufficiently small fixed $c>0$). Thus $B\asymp J$ and $\mu\asymp 1/(J\log J)$, which suffice for the displayed limit.
+
+\subsection{Second-order critical law}
+\begin{corollary}\label{c:critical-second}
+Let $K_1=\sum_{k\ge1}d_k\log(1/b_k)$, which is finite since $b_k\ge1/(k+1)$. Unconditionally,
+\[
+ \Phi_1(n)=\log\log\log n+\gamma+
+ \frac{\log\log\log n-K_1}{\log\log n}
+ +o\bigl(1/\log\log n\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Now $C_1=1$, so $J\sim B=\log n$ and $\mu\sim1/(J\log J)$. Put $W_0=0$ and denote the inclusive reward by $V_{\ge}=\sum_kd_kW_{N_k}$. For fixed $k$, $N_k/J\to b_k$ and $w_j\sim1/(j\log j)$; harmonic-sum comparison gives
+\[
+ \log J\,(W_J-W_{N_k})\longrightarrow\log(1/b_k).
+\]
+We justify summation of these limits. Uniform constants $a,A>0$ satisfy
+$a/[j\log(j+1)]\le w_j\le A/[j\log(j+1)]$. For $k\le\sqrt J$ take
+$j=\lfloor cJ/(k+1)\rfloor$, $c=\min(1,a/(2A))$. For large $J$ this is at least $cJ/(2(k+1))$ and $w_j b_k\ge w_J\ge\mu$. Consequently $N_k\ge cJ/(2(k+1))$, so $\log(N_k+1)\ge(\log J)/3$. Therefore
+\[
+ \log J\,(W_J-W_{N_k})\le3A\sum_{N_k<j\le J}j^{-1}
+ \le 3A\log(J/N_k)\le C\log(k+1).
+\]
+The last bound times $d_k$ is summable. On $k>\sqrt J$ the scaled contribution is at most $\log J\,W_J\sum_{k>\sqrt J}d_k=O(\log J\log\log J/\sqrt J)=o(1)$. Dominated convergence proves $\log J(W_J-V_{\ge})\to K_1$. Both the tie discrepancy $O(\mu\log(1/\mu))$ and the exact-cardinality gap $O(\mu(1+V_F))$ are $o(1/\log J)$, so
+\[
+ \Phi_1(n)=W_J-K_1/\log J+o(1/\log J).
+\]
+
+For this refinement we use the classical de la Vall\'ee Poussin prime-number-theorem error $\pi(x)=\operatorname{Li}(x)+O(xe^{-c\sqrt{\log x}})$ (see also \cite{johnstonyang}). Partial summation of $1/p$ gives a remainder $o(1/\log x)$ after the constant term: the boundary error divided by $x$ and the tail integral $\int_x^\infty e^{-c\sqrt{\log t}}dt/t$ both have this size. Adding the convergent corrections $-\log(1-1/p)-1/p$ has tail $O(1/x)$; the constant is $\gamma$ by Mertens' theorem. Thus
+\[
+ W_J=\log\log p_J+\gamma+o(1/\log p_J).
+\]
+From $p_J\sim J\log J$ we have
+$\log\log p_J=\log\log J+(\log\log J)/\log J+o(1/\log J)$.
+Since $J\sim B$, $\log J=\log B+o(1)$ and $\log\log J=\log\log B+o(1/\log B)$. Substitution gives the result.
+\end{proof}
+
+The constant $K_1$ is strictly larger than one. On $[k,k+1]$, the probability density $k(k+1)x^{-2}$ has mean $1/b_k$. Strict Jensen inequality for $\log$ gives
+$d_k\log(1/b_k)>\int_k^{k+1}x^{-2}\log x\,dx$; summing yields $K_1>1$. Numerically $K_1\simeq1.01153$ (truncate at $k=N$; the omitted integral is $(\log(N+1)+1)/(N+1)$ and the additional tail error is at most $(N+1)^{-2}$ since the increment in $\log x$ on each unit interval is at most $1/k$).
+
+\lead{What is classical and what is new}
+The AR(1) innovation formula, the divisor-closed Smith determinant, graph compressions, the entropy inequality, greedy fractional knapsack, prime number theorem and Mertens' theorem are classical. The proposed advance is the determinant-specific arbitrary-SPD fiber comparison, the exact reduction to weighted grid edge-isoperimetry with arithmetic weights, and the arithmetic evaluation of the prior convex-envelope method with asymptotically matching exact-cardinality integer downsets. For fixed-dimension lattice graphs see Barber and Erde \cite{barerde}; their setting differs from the growing number of active prime directions here. Targeted searches did not locate the same determinant comparison or the constants in Theorem~\ref{t:sharp-asymp} and Corollary~\ref{c:critical-second}; they do not establish exhaustive historical priority.
+
 
 \section{Verification and scope}\label{sec:verify}
 The accompanying Lean 4.34.1 sources use the namespace \texttt{PrimeCube}. The following guide names the main declarations.
@@ -304,14 +553,35 @@ $\{3,11,23\}$ & $1,3,4$ & $768$\\ \hline
 \end{center}
 For example, on the four-prime cube the numbers of ties at sizes $4,5,6,7,8$ were $4,16,8,16,2$ at both exponents.
 
-\lead{Acknowledgment}
-OpenAI Codex assisted with the choice of problem, derivations, literature searches, formal proofs, computations and writing. An independent Codex review of the earlier version contributed the last-coordinate argument, the four supplementary results and prior-work comparisons. This AI-assisted technical review does not constitute human peer review.
 
-\clearpage
+\subsection*{Verification of the unrestricted extension}
+The expanded companion files in namespace \texttt{PrimeCubeGrid} have been checked separately with Lean 4.34.1 and independent native kernel replay. In particular:
+\begin{itemize}\raggedright
+\item \texttt{FiberSchur}: determinant comparison and equality for a positive semidefinite innovation-subtracted block, and the actual tensor sample innovation inequality.
+\item \texttt{ActualFiberStep}, \texttt{NestedFiberEquality}, \texttt{FiberComparisonStep}: actual scalar-tail Schur innovation, exact nested sampled regression, and the determinant comparison inductive step. \texttt{OrderedFiberCompression.ordered\_fiber\_compression} proves the arbitrary-length ordered sampled Kronecker comparison, conditional on injective temporal maps, nested replacements and their individual time minors not increasing.
+\item \texttt{ARChain}, \texttt{ARFullChain}: exact arbitrary-length positive definite AR(1) time determinant for strictly increasing integer times, strict gap inequality, and one-step extension.
+\item \texttt{FiberEntropy}, \texttt{GridEntropy}: actual finite relation entropy inequality and arbitrary-dimensional recursive integer-fiber entropy budget. \texttt{DiscreteSlope}: slope bounds, strict decrease, finite threshold comparison and fractional-item loss.
+\item \texttt{FiniteAR}, \texttt{ARCompressionActual}: actual finite ordered AR time determinant and consecutive-interval compression for arbitrary SPD transverse Gram with sorted fiber lengths. \texttt{FiniteFiberEnumeration} enumerates any finite actual time fiber increasingly.
+\item \texttt{ArbitraryGCDEntry}: actual normalized GCD entry factorization by arbitrary prime powers. \texttt{ARFactor}, \texttt{DownsetFactor}, \texttt{ActualGridDownset}, \texttt{ProjectionFormula}: exact finite AR innovation and product-grid downset determinant, including the coordinate-projection cardinality formula.
+\item \texttt{GridCompressionCombinatorial}: actual finite coordinate-fiber compression preserves cardinality and pre-existing transverse downward closure. \texttt{SortedTransverseLabels} and \texttt{TailSampleEnumeration} verify the exact sample ordering. \texttt{ActualRelationCompression} and \texttt{ActualRelationDeterminant} verify determinant reindexing; \texttt{relation\_ar\_compression} handles arbitrary sampled finite relations and arbitrary positive definite transverse matrices, without a supplied sorted enumeration.
+\item \texttt{ProductGridKernel}, \texttt{CoordinateCompression}, \texttt{FullGridCompression}: actual coordinate splitting and positive definiteness, determinant inequality for any coordinate, and full finite-coordinate iteration to an equicardinal downset. \texttt{ProductDownsetDeterminant} establishes via \texttt{product\_downset\_det} the projection formula directly on the same function-indexed kernel.
+\item \texttt{PrimeExponentEmbedding}, \texttt{ArithmeticCompression}: actual prime exponent representation, normalized GCD determinant reindexing and equicardinal positive divisor-closed replacement with nonincreasing determinant for every finite set of nonzero naturals and every $\alpha>0$. \texttt{DownsetExtentBounds}: all coordinate exponents below the cardinality and at most $n-1$ active coordinates in a nonempty $n$-point downset.
+\item \texttt{ActiveCoordinateRestriction}: exact inactive-coordinate removal and downset reweighting. \texttt{PrimeRankOrdering}, \texttt{ProductRelabel}, \texttt{PrimeRemapDownset}: exact ordered prime-rank comparison, relabeling, and replacement by the first active prime directions. \texttt{FirstPrimeArithmetic}: \texttt{arithmetic\_first\_prime\_compression} gives a positive divisor-closed equicardinal replacement supported on the first $n-1$ primes with exponents below $n$ and nonincreasing actual determinant. \texttt{FinitePrimeMinimum}: \texttt{finite\_global\_minimum} proves the minimum is attained in an explicit finite candidate set and is no larger than any determinant of $n$ positive integers, for all $n>0,\alpha>0$.
+\item \texttt{PrimeAsymptoticConstants}: summability and strict positivity of the actual series $C_s$ for $s>0$, and exact $C_1=1$ by infinite-series telescoping. \texttt{ConstantSmallS} proves the one-sided limit $C_s^s\to b_1$; \texttt{CriticalConstantSummable} proves convergence of the critical coefficient $K_1$.
+\item \texttt{ProjectionBipartiteBound}, \texttt{WeightedChainBound}, \texttt{ChainProjectionCertificate}: actual transverse grid edge parity and cardinality bound, exact projection counts, and \texttt{dominant\_chain\_upper}, the weighted sufficiency certificate for Corollary~\ref{c:prime-chain}.
+\end{itemize}
+The main finite determinant compression and finite-minimum statements are therefore checked directly, not as assumed abstract inequalities. Necessity of the general fiber equality criterion, the separate graph edge-count maximization equivalence, the two-layer witness and strict-case characterization in Corollary~\ref{c:prime-chain}, infinite knapsack assembly, rounding into downsets, and analytic PNT/Mertens asymptotics (apart from the stated series facts) remain written arguments, not asserted to be completely formalized. The core new declarations report only the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The earlier squarefree claims retain their original formal verification. Independent technical proof and exact-arithmetic checks accompanied the extension; these are not human peer review.
+
+\lead{Additional exact tests}
+An independent implementation compared all 511 nonempty subsets of a $3\times3$ temporal grid under five rational SPD transverse matrices (2555 cases), checking 342 equality cases against both tie orders. A further 400 randomized rational SPD/fiber cases and 300 random three-dimensional grid families passed exact comparison, as did exhaustive finite two-dimensional extent tests. These computations accompany the proofs.
+
+\lead{Acknowledgment}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT (Codex) assisted with mathematical development, literature searches, formalisation, computation and drafting; Google Gemini assisted with mathematical critique and refinement. An independent Codex review of the earlier version contributed the last-coordinate argument, four supplementary results and prior-work comparisons. Expanded unrefereed preprint, 24 December 2026. These AI-assisted technical reviews do not constitute human peer review.
+
 \begingroup
 \small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{3pt}\raggedright
+\setlength{\itemsep}{0pt}\raggedright
 \bibitem{as} J.-P. Allouche and M. Stipulanti, \emph{Summing the sum of digits}, \arx{2311.16806}.
 \bibitem{ast} E. Altinisik, B. E. Sagan and N. Tuglu, \emph{GCD matrices, posets, and nonintersecting paths}, \arx{math/0406155}.
 \bibitem{beslin} S. Beslin and S. Ligh, \href{https://www.mathstat.dal.ca/FQ/Scanned/30-2/beslin.pdf}{\emph{GCD-closed sets and the determinants of GCD matrices}}, Fibonacci Quarterly 30 (1992).
@@ -331,7 +601,17 @@ OpenAI Codex assisted with the choice of problem, derivations, literature search
 \bibitem{atg} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, December 2026, subsection on correlation and simultaneous tests.
 \bibitem{adelic} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, December 2026, introduction.
 \bibitem{smith} H. J. S. Smith, \href{https://doi.org/10.1112/plms/s1-7.1.208}{\emph{On the value of a certain arithmetical determinant}}, Proceedings of the London Mathematical Society 7 (1875), 208--213.
-\bibitem{tur} D. Turturean, \emph{A proof of the Aaronson--Ambainis conjecture}, preprint, \arx{2611.09773}, Sections 3.3--3.4.
+
+\bibitem{blgrid} B. Bollob\'as and I. Leader, \href{https://doi.org/10.1016/0097-3165(91)90021-8}{\emph{Compressions and isoperimetric inequalities}}, J. Combin. Theory Ser. A 56 (1991), 47--62; see also their \emph{Edge-isoperimetric inequalities in the grid} (1991).
+\bibitem{ahbez} R. Ahlswede and S. L. Bezrukov, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/99.pdf}{\emph{Edge isoperimetric theorems for integer point arrays}}, Applied Mathematics Letters 8 (1995), 75--80.
+\bibitem{diskin} S. Diskin and W. Samotij, \href{https://doi.org/10.37236/13585}{\emph{Isoperimetry in product graphs}}, Electronic Journal of Combinatorics 32(3) (2025), P3.12; \arx{2407.02058}.
+\bibitem{barerde} B. Barber and J. Erde, \emph{Isoperimetry in integer lattices}, \arx{1707.04411}.
+\bibitem{hassani} M. Hassani, \href{https://www.math.nthu.edu.tw/~amen/2021/AMEN-200406.pdf}{\emph{On the asymptotic expansion of a generalized Smith's determinant}}, Applied Mathematics E-Notes 21 (2021), 187--193.
+
+\bibitem{hadamard} J. Hadamard, \href{https://doi.org/10.24033/bsmf.545}{\emph{Sur la distribution des z\'eros de la fonction $\zeta(s)$ et ses cons\'equences arithm\'etiques}}, Bull. Soc. Math. France 24 (1896), 199--220.
+\bibitem{poussin} C.-J. de la Vall\'ee Poussin, \href{https://doi.org/10.3406/marb.1899.2449}{\emph{Sur la fonction $\zeta(s)$ de Riemann et le nombre des nombres premiers inf\'erieurs a une limite donn\'ee}}, M\'emoires cour. Acad. Roy. Belgique 59 (1899), 1--74.
+\bibitem{johnstonyang} D. R. Johnston and A. Yang, \emph{Some explicit estimates for the error term in the prime number theorem}, \arx{2204.01980}.
+\bibitem{mertens} F. Mertens, \href{https://doi.org/10.1515/crll.1874.78.46}{\emph{Ein Beitrag zur analytischen Zahlentheorie}}, J. Reine Angew. Math. 78 (1874), 46--62.
 \end{thebibliography}
 \endgroup
 \end{document}
