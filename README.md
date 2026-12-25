@@ -9,6 +9,6 @@ Ali Reza Motavalli, independent researcher. Expanded unrefereed preprint, 24 Dec
 
 Author contributions to problem selection, intermediate-argument interrogation and direction of solution strategies, and AI-assisted derivation, formalization, writing and review, are disclosed in the paper. The package includes the actual machine-checked finite results and explicit written-prime-asymptotic proof scope. See VERIFICATION.md for limits, reproducibility and the distinction between written proofs and checked Lean statements.
 
-Historical v1.0.0 archive is preserved byte-for-byte. The proposed licence for the authorized original revised material remains CC BY 4.0; third-party rights remain separate.
+The earlier release archive is preserved byte-for-byte. The proposed licence for the authorized original revised material remains CC BY 4.0; third-party rights remain separate.
 
 [Paper PDF](PrimeCube.pdf) · [TeX source](PrimeCube.tex) · [Proof archive](PrimeCube-source-and-checks.zip) · [Verification](VERIFICATION.md)

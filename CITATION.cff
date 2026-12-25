@@ -1,11 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this preprint, please cite this version."
+message: "If you use this preprint, please cite the dated preprint used."
 title: "Extremal normalized GCD determinants: binary order and unrestricted prime asymptotics"
 type: article
 authors:
   - family-names: Motavalli
     given-names: Ali Reza
-version: 2.0.0
 date-released: 2026-12-24
 url: "https://github.com/alirezmota-zo/squarefree-gcd-determinants/releases/tag/v2.0.0"
 repository-code: "https://github.com/alirezmota-zo/squarefree-gcd-determinants"
