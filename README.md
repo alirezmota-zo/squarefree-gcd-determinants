@@ -1,5 +1,7 @@
 # Extremal normalized GCD determinants: binary order and unrestricted prime asymptotics
 
+[Lean supplement of 27 December 2026](formal/2026-12-27/README.md) · Sharp prime-chain criterion, uniqueness among divisor-closed minimizers under strict inequality, and the first failing size.
+
 **Revision of 26 December 2026.** Sections 5–6 share the determinant comparison and leading all-cardinality asymptotics with [PrimeGrid](https://github.com/alirezmota-zo/prime-grid-gcd-determinants/blob/0522daf0bd18d283a70d1de0e02d42645a8d5e73/PrimeGrid.pdf). The critical expansion there is finer. This paper also treats squarefree minimization and the all-size prime-chain criterion.
 
 Ali Reza Motavalli, independent researcher. Expanded unrefereed preprint, 26 December 2026.
