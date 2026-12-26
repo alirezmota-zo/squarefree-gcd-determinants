@@ -26,3 +26,7 @@ The author contributed to problem selection, critical interrogation of intermedi
 OpenAI Codex assisted with citation review, editing and typesetting on 26 and 27 December 2026. The paper and supplement record the earlier mathematical assistance, critique and work on the Lean proofs.
 
 The earlier release archive is preserved byte-for-byte. The proposed licence for the authorized original revised material remains CC BY 4.0; third-party rights remain separate.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
