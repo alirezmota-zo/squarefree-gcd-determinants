@@ -24,8 +24,8 @@
 \newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \title{Extremal normalized GCD determinants: binary order and unrestricted prime asymptotics}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -349,7 +349,7 @@ Apply Lemma~\ref{l:compression} to each coordinate, using the remaining product 
 The one-dimensional Gram factors into a lower triangular innovation matrix with diagonal $1$ at zero and $\sqrt{q_j}$ at positive indices. Tensoring gives a triangular feature expansion with indices $u\le x$. If $x$ belongs to a downset, so do all these indices. Therefore the restriction factors into triangular matrices on the downset, with squared diagonal product exactly \eqref{eq:grid-det}. In a downset each nonempty coordinate fiber is an initial interval, so $e_j(F)=n-|\pi_jF|$. Moreover ordinary weighted internal edge count cannot decrease under any coordinate compression: along that coordinate consecutive intervals maximize internal edges, and in another coordinate the edges between adjacent fibers count their intersection, which is at most the minimum length, attained after compression. Thus an edge maximum also occurs at a downset and the optimum values agree. Every $n$-point downset lies in $[0,n-1]^d$.
 \end{proof}
 
-The graph compression/edge-isoperimetric problem is classical, including equal grids \cite{blgrid} and unequal unweighted chain lengths \cite{ahbez}. The determinant comparison in Lemma~\ref{l:compression}, in particular for arbitrary transverse $H$, is the new assertion. For weights not all equal, ordinary lexicographic order need not be optimal. For example in a $3\times2$ box at size four, the lexicographic diagram with row lengths $3,1$ has loss $2w_0+w_1$, below the $2\times2$ square's loss $2w_0+2w_1$.
+The graph compression/edge-isoperimetric problem is classical, including equal grids \cite{blgrid} and unequal unweighted chain lengths \cite{ahbez}. The comparison in Lemma~\ref{l:compression} for arbitrary positive definite transverse $H$, including its regression-support equality test, is also given in \cite[Lemma~2.1 and proof]{gridpaper}. For weights not all equal, ordinary lexicographic order need not be optimal. For example in a $3\times2$ box at size four, the lexicographic diagram with row lengths $3,1$ has loss $2w_0+w_1$, below the $2\times2$ square's loss $2w_0+2w_1$.
 
 \subsection{Arithmetic consequences}
 For arbitrary integers with prime exponents $v_p(a)$,
@@ -390,11 +390,13 @@ As $L_p\le L_3$ for $p\ge3$, the weighted loss is at most
 \]
 If the displayed threshold holds this is at most $L_2(n-1)$, attained by the pure chain. If the threshold is strict, equality requires $J=1$ and hence a pure chain downset. Conversely, use exactly two prime-$3$ layers, with prime-$2$ initial fiber lengths $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$. This downset has $e_2=n-2$ and $e_3=\lfloor n/2\rfloor$. Its weighted loss strictly exceeds $L_2(n-1)$ whenever the threshold fails. This also gives the first losing size. At $n=4$ the alternative is the $2$ by $2$ square. The strict-case uniqueness assertion concerns downsets only, not arbitrary determinant-preserving transformations.
 \end{proof}
-The graph edge-counting argument is elementary; classical contexts are \cite{blgrid,ahbez}. Targeted searches of normalized GCD determinant comparisons and weighted grid isoperimetry did not locate this exact prime-chain criterion; this is not an assertion of historical priority.
+The graph edge count uses the compression setting of \cite{blgrid,ahbez}. The preceding criterion tests the prime chain at each cardinality.
 
 The arithmetic tensor realization also extends. For integer $k\ge1$, local exponent $u\ge0$, and prime $p$, choose the normalized diagonal tensor supported on the first $p^{ku}$ shared labels, all within a large enough common ambient diagonal. For two exponents $u,v$ the cosine is $p^{-k|u-v|/2}$. Tensoring over primes gives $G_{k/2}$ for arbitrary prime powers, as in the shared-label construction, without additional comparison assumptions.
 
 \section{Sharp unrestricted asymptotics}\label{sec:asymp}
+
+This section gives a second argument for the unrestricted transition of \cite{gridpaper}. In the notation below, $s=\beta$, $b_j=1/h_j$ and $C_s=A_\beta$. The critical coefficient $K_1$ is the moment $\mu_1$ in that paper, which gives a finer expansion at the transition. The squarefree minimization and the all-size prime-chain criterion are separate finite statements.
 Throughout this section index primes by $p_1=2$ and let $w_j=-\log(1-p_j^{-s})$ for $j\ge1$. The finite weighted grid problem need not admit a simple closed optimizer. Nonetheless its leading asymptotic is explicit, including a critical Euler constant. Put
 \[
  \Phi_s(n)=-\frac{\log M_s(n)}{n},\qquad
@@ -527,8 +529,8 @@ Since $J\sim B$, $\log J=\log B+o(1)$ and $\log\log J=\log\log B+o(1/\log B)$. S
 The constant $K_1$ is strictly larger than one. On $[k,k+1]$, the probability density $k(k+1)x^{-2}$ has mean $1/b_k$. Strict Jensen inequality for $\log$ gives
 $d_k\log(1/b_k)>\int_k^{k+1}x^{-2}\log x\,dx$; summing yields $K_1>1$. Numerically $K_1\simeq1.01153$ (truncate at $k=N$; the omitted integral is $(\log(N+1)+1)/(N+1)$ and the additional tail error is at most $(N+1)^{-2}$ since the increment in $\log x$ on each unit interval is at most $1/k$).
 
-\lead{What is classical and what is new}
-The AR(1) innovation formula, the divisor-closed Smith determinant, graph compressions, the entropy inequality, greedy fractional knapsack, prime number theorem and Mertens' theorem are classical. The proposed advance is the determinant-specific arbitrary-SPD fiber comparison, the exact reduction to weighted grid edge-isoperimetry with arithmetic weights, and the arithmetic evaluation of the prior convex-envelope method with asymptotically matching exact-cardinality integer downsets. For fixed-dimension lattice graphs see Barber and Erde \cite{barerde}; their setting differs from the growing number of active prime directions here. Targeted searches did not locate the same determinant comparison or the constants in Theorem~\ref{t:sharp-asymp} and Corollary~\ref{c:critical-second}; they do not establish exhaustive historical priority.
+\lead{Relation to the companion results}
+The innovation formula, the divisor-closed determinant, graph compressions, the entropy inequality, fractional knapsack, the prime number theorem and Mertens' theorem are classical. The comparison for arbitrary fibers and the leading prime asymptotics are shared with \cite{gridpaper}. For fixed-dimensional lattice graphs see Barber and Erde \cite{barerde}. Here the number of active prime directions grows.
 
 
 \section{Verification and scope}\label{sec:verify}
@@ -576,7 +578,9 @@ The main finite determinant compression and finite-minimum statements are theref
 An independent implementation compared all 511 nonempty subsets of a $3\times3$ temporal grid under five rational SPD transverse matrices (2555 cases), checking 342 equality cases against both tie orders. A further 400 randomized rational SPD/fiber cases and 300 random three-dimensional grid families passed exact comparison, as did exhaustive finite two-dimensional extent tests. These computations accompany the proofs.
 
 \lead{Acknowledgment}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT (Codex) assisted with mathematical development, literature searches, formalisation, computation and drafting; Google Gemini assisted with mathematical critique and refinement. An independent Codex review of the earlier version contributed the last-coordinate argument, four supplementary results and prior-work comparisons. Expanded unrefereed preprint, 24 December 2026. These AI-assisted technical reviews do not constitute human peer review.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT (Codex) assisted with mathematical development, literature searches, formalisation, computation and drafting. Google Gemini assisted with mathematical critique and refinement. An independent Codex review of the earlier version contributed the last-coordinate argument, four supplementary results and prior-work comparisons. Expanded unrefereed preprint, revised 26 December 2026. These AI-assisted technical reviews do not constitute human peer review.
 
 \begingroup
 \small
@@ -612,6 +616,7 @@ The author contributed to problem selection, critical interrogation of intermedi
 \bibitem{poussin} C.-J. de la Vall\'ee Poussin, \href{https://doi.org/10.3406/marb.1899.2449}{\emph{Sur la fonction $\zeta(s)$ de Riemann et le nombre des nombres premiers inf\'erieurs a une limite donn\'ee}}, M\'emoires cour. Acad. Roy. Belgique 59 (1899), 1--74.
 \bibitem{johnstonyang} D. R. Johnston and A. Yang, \emph{Some explicit estimates for the error term in the prime number theorem}, \arx{2204.01980}.
 \bibitem{mertens} F. Mertens, \href{https://doi.org/10.1515/crll.1874.78.46}{\emph{Ein Beitrag zur analytischen Zahlentheorie}}, J. Reine Angew. Math. 78 (1874), 46--62.
+\bibitem{gridpaper} A. R. Motavalli, \href{https://github.com/alirezmota-zo/prime-grid-gcd-determinants/blob/0522daf0bd18d283a70d1de0e02d42645a8d5e73/PrimeGrid.pdf}{\emph{A sharp asymptotic transition for GCD determinants}}, revision of 24 December 2026, Lemma~2.1 and the critical expansion.
 \end{thebibliography}
 \endgroup
 \end{document}
